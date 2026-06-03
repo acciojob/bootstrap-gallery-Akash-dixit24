@@ -1,16 +1,152 @@
 <!DOCTYPE html>
-
-<html>
-
+<html lang="en">
 <head>
-	<link rel="stylesheet" href="styles.css">
-</head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cards Gallery</title>
 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        .card{
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .card img{
+            cursor: pointer;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        h6,p{
+            text-align:center;
+        }
+    </style>
+</head>
 <body>
-	<!-- the entire body must be written by student -->
-    <script type="text/javascript" src="./script.js">
+
+<div class="container my-4">
+    <h2 class="text-center mb-4">Cards Gallery</h2>
+
+    <div class="row g-4">
+
+        <!-- Card 1 -->
+        <div class="col-md-4">
+            <div class="card">
+                <img src="https://picsum.photos/id/1015/400/300"
+                     class="card-img-top gallery-img"
+                     data-bs-toggle="modal"
+                     data-bs-target="#lightbox"
+                     alt="Image1">
+                <div class="card-body">
+                    <h6>Image 1</h6>
+                    <p>Beautiful landscape view.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-md-4">
+            <div class="card">
+                <img src="https://picsum.photos/id/1016/400/300"
+                     class="card-img-top gallery-img"
+                     data-bs-toggle="modal"
+                     data-bs-target="#lightbox"
+                     alt="Image2">
+                <div class="card-body">
+                    <h6>Image 2</h6>
+                    <p>Nature and greenery.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-md-4">
+            <div class="card">
+                <img src="https://picsum.photos/id/1018/400/300"
+                     class="card-img-top gallery-img"
+                     data-bs-toggle="modal"
+                     data-bs-target="#lightbox"
+                     alt="Image3">
+                <div class="card-body">
+                    <h6>Image 3</h6>
+                    <p>Mountain scenery.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col-md-4">
+            <div class="card">
+                <img src="https://picsum.photos/id/1020/400/300"
+                     class="card-img-top gallery-img"
+                     data-bs-toggle="modal"
+                     data-bs-target="#lightbox"
+                     alt="Image4">
+                <div class="card-body">
+                    <h6>Image 4</h6>
+                    <p>Calm water view.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="col-md-4">
+            <div class="card">
+                <img src="https://picsum.photos/id/1024/400/300"
+                     class="card-img-top gallery-img"
+                     data-bs-toggle="modal"
+                     data-bs-target="#lightbox"
+                     alt="Image5">
+                <div class="card-body">
+                    <h6>Image 5</h6>
+                    <p>Wildlife photography.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="col-md-4">
+            <div class="card">
+                <img src="https://picsum.photos/id/1025/400/300"
+                     class="card-img-top gallery-img"
+                     data-bs-toggle="modal"
+                     data-bs-target="#lightbox"
+                     alt="Image6">
+                <div class="card-body">
+                    <h6>Image 6</h6>
+                    <p>Natural beauty captured.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Lightbox Modal -->
+<div class="modal fade" id="lightbox" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-body p-0">
+                <img id="modalImage" src="" class="img-fluid w-100" alt="">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    const images = document.querySelectorAll('.gallery-img');
+    const modalImage = document.getElementById('modalImage');
+
+    images.forEach(img => {
+        img.addEventListener('click', () => {
+            modalImage.src = img.src;
+        });
+    });
 </script>
 
 </body>
-
 </html>
